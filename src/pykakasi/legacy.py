@@ -34,7 +34,7 @@ class kakasi:
     _values: List[str] = ["a", "E", "H", "K"]
     _roman_vals: List[str] = ["Hepburn", "Kunrei", "Passport"]
 
-    def __init__(self):
+    def __init__(self) -> None:
         self._kakasi = Kakasi()
         # for v1 api
         self._conv = {}  # type: Dict[str, Union[J2, H2, K2, A2, Sym2]]
@@ -222,7 +222,7 @@ class kakasi:
 
 @deprecated(version=2.1, reason="Old API will be removed in v3.0.")
 class wakati(kakasi):
-    def __init__(self):
+    def __init__(self) -> None:
         super(wakati, self).__init__()
         self._jconv = JConv()
         self._state = True  # type: bool
