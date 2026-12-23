@@ -41,12 +41,12 @@ class _ACTION(enum.Enum):
 class Kakasi:
     """Kakasi is a conversion class for Japanese text."""
 
-    def __init__(self):
+    def __init__(self) -> None:
         self._jconv = JConv()
         self._iconv = IConv()
 
     @classmethod
-    def normalize(cls, text):
+    def normalize(cls, text: str) -> str:
         return jaconv.normalize(text)
 
     def convert(self, text: str) -> List[Dict[str, str]]:
