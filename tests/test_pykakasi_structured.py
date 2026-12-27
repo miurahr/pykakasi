@@ -792,3 +792,12 @@ def test_issue_161_halfwidth_punctuation_no_duplication():
     # Halfwidth katakana middle dot (U+FF65) as a name separator.
     r = kks.convert("かまいたち･山内")
     assert [x["orig"] for x in r] == ["かまいたち", "山内"]
+
+
+def test_multiple_variation_selectors_preserve_word_boundaries():
+    kks = pykakasi.kakasi()
+    for word in ("味噌\ufe00\ufe01", "味\U000e0100噌\ufe00"):
+        result = kks.convert(word + "です")
+        assert [entry["orig"] for entry in result] == [word, "です"]
+        assert result[0]["hira"] == "みそ"
+        assert kks.convert(word)[0]["orig"] == word

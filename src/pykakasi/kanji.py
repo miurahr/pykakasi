@@ -42,29 +42,20 @@ class JConv:
                             if max_len < length:
                                 Hstr = yomi
                                 max_len = length
-        for _ in range(num_vs):  # when converting string with kanji wit variation selector, calculate max_len again
-            if max_len > len(itext):
-                break
-            elif text[max_len - 1] != itext[max_len - 1]:
-                max_len += 1
-            elif max_len < num_vs + len(text) and max_len <= len(itext) and self._is_vschr(itext[max_len]):
-                max_len += 1
-            else:
-                pass
+        if num_vs and max_len:
+            # Map the matched prefix back to the original string. A dropped
+            # selector can occur inside the word or immediately after it.
+            for offset, char in enumerate(itext):
+                if not self._itaiji.convert(char):
+                    max_len += 1
+                elif offset >= max_len:
+                    break
         return (Hstr, max_len)
 
     def _isCletter(self, literal: str, c: str) -> bool:
         if (0x3041 <= ord(c) <= 0x309F) and (literal in self._cl_table[ord(c) - 0x3040]):  # ぁ:= u\3041
             return True
         return False
-
-    def _is_vschr(self, ch):
-        # Variation Selectors Supplement is U+E0100..U+E01EF (917760..917999).
-        # The previous upper bound 0x0E1EF (57839) was a typo missing a zero,
-        # which made every selector in this block fail the check and forced
-        # the convert() caller to re-enter on the bare selector — where it
-        # used to crash on text[0] of an empty string.
-        return 0xE0100 <= ord(ch) <= 0xE01EF or 0xFE00 <= ord(ch) <= 0xFE02
 
 
 class Itaiji:
